@@ -1095,7 +1095,7 @@ a.tombol {
   text-decoration: line-through;
 }
 
-.tombol-batalkan {
+.tiket-bawah .tombol {
   display: flex;
   margin: 12px 0 0 auto;
 }

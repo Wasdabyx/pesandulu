@@ -195,3 +195,17 @@ def ubah_status(id_pesanan):
         return jsonify({"pesan": f"Status pesanan ini hanya bisa diubah menjadi {berikutnya} atau {STATUS_BATAL}."}), 400
     pesanan["status"] = berikutnya
     return jsonify(lengkapi(pesanan))
+
+
+@pesanan_bp.delete("/<int:id_pesanan>")
+@wajib_login("pelanggan")
+def hapus_pesanan(id_pesanan):
+    pesanan = cari(PESANAN, id_pesanan)
+    if pesanan is None:
+        return tidak_ditemukan()
+    if milik_orang_lain(pesanan):
+        return tidak_berhak()
+    if pesanan["status"] != STATUS_BATAL:
+        return jsonify({"pesan": "Hanya pesanan yang sudah dibatalkan yang bisa dihapus."}), 400
+    PESANAN.remove(pesanan)
+    return "", 204

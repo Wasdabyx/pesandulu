@@ -1,0 +1,8 @@
+{
+  "name": "pesandulu-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Front-end PesanDulu: halaman statis (HTML, CSS, JavaScript) yang memanggil API back-end lewat HTTP.",
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -114,16 +114,6 @@ def id_baru(jenis):
     return nomor
 
 
-def keadaan():
-    return {"id_berikutnya": ID_BERIKUTNYA, **DAFTAR}
-
-
-def pasang(isi):
-    for jenis, daftar in DAFTAR.items():
-        daftar[:] = isi[jenis]
-    ID_BERIKUTNYA.update(isi["id_berikutnya"])
-
-
 def cari(daftar, id_dicari):
     for item in daftar:
         if item["id"] == id_dicari:

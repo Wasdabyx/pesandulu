@@ -15,7 +15,6 @@ NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=read-only
 PrivateTmp=true
-StateDirectory=pesandulu
 
 [Install]
 WantedBy=multi-user.target

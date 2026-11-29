@@ -8,11 +8,10 @@ from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
 from data import sekarang
-from konfigurasi import ALLOWED_ORIGINS, BERKAS_DATA, HOST, HOST_LOKAL, PORT, berhenti, sandi_penjual_masih_contoh
+from konfigurasi import ALLOWED_ORIGINS, HOST, HOST_LOKAL, PORT, berhenti, sandi_penjual_masih_contoh
 from login import login_bp
 from menu import menu_bp
 from pelanggan import pelanggan_bp
-from penyimpanan import muat, segarkan, selaraskan
 from pesanan import pesanan_bp
 from rekap import rekap_bp
 
@@ -28,7 +27,6 @@ PESAN_GALAT = {
     413: "Isi permintaan terlalu besar.",
     500: "Terjadi kesalahan di server.",
 }
-PESAN_TIDAK_TERSIMPAN = "Perubahan tidak tersimpan di server. Coba lagi."
 PERINGATAN_SANDI = "PERINGATAN: kata sandi penjual masih sama dengan contoh di .env.example. Ganti PESANDULU_SANDI_PENJUAL sebelum aplikasi dibuka untuk umum."
 
 app = Flask(__name__)
@@ -40,7 +38,6 @@ app.register_blueprint(menu_bp)
 app.register_blueprint(pelanggan_bp)
 app.register_blueprint(pesanan_bp)
 app.register_blueprint(rekap_bp)
-muat()
 giliran = Lock()
 
 
@@ -59,7 +56,6 @@ def status():
 def ambil_giliran():
     giliran.acquire()
     g.memegang_giliran = True
-    segarkan()
 
 
 @app.teardown_request
@@ -79,18 +75,9 @@ def catat_permintaan(jawaban):
     return jawaban
 
 
-@app.after_request
-def simpan_perubahan(jawaban):
-    if selaraskan(jawaban.status_code < 400):
-        return jawaban
-    pengganti = jsonify({"pesan": PESAN_TIDAK_TERSIMPAN})
-    pengganti.status_code = 503
-    return pengganti
-
-
 if __name__ == "__main__":
     print("Alamat front-end yang diizinkan: " + ", ".join(ALLOWED_ORIGINS), flush=True)
-    print(f"Data disimpan di {BERKAS_DATA}.", flush=True)
+    print("Data hanya ada di memori dan kembali ke data awal setiap kali back-end dijalankan ulang.", flush=True)
     if sandi_penjual_masih_contoh() and not HOST_LOKAL:
         print(PERINGATAN_SANDI, flush=True)
     logging.getLogger("waitress.queue").setLevel(logging.ERROR)

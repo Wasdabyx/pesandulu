@@ -8,3 +8,4 @@ data.json.versi-*
 .vscode/
 *.pem
 *.ppk
+node_modules/
